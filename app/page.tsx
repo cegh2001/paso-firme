@@ -1,3 +1,5 @@
+import { RoutineAppShell } from "@/modules/ui/components/RoutineAppShell";
+
 export default function HomePage() {
-  return <main>Paso Firme</main>;
+  return <RoutineAppShell />;
 }

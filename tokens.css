@@ -1,0 +1,78 @@
+/* Garden theme tokens · editorial genre · OKLCH only */
+:root {
+  /* Paper & Ink (light sage-warm paper · deep botanical ink) */
+  --color-paper: oklch(97% 0.010 132);
+  --color-paper-2: oklch(93.5% 0.013 134);
+  --color-paper-3: oklch(89.5% 0.014 134);
+  --color-rule: oklch(81% 0.014 138);
+  --color-neutral: oklch(52% 0.014 140);
+  --color-muted: oklch(38% 0.016 142);
+  --color-ink: oklch(18% 0.016 145);
+
+  /* Accent (botanical leaf-green, high contrast on light paper, <= 3% viewport) */
+  --color-accent: oklch(42% 0.125 148);
+  --color-accent-ink: oklch(97% 0.008 132);
+  --color-accent-soft: oklch(91% 0.032 146);
+  --color-focus: oklch(46% 0.145 148);
+
+  /* Clinical states (always paired with icon and text) */
+  --color-caution: oklch(46% 0.135 72);
+  --color-caution-soft: oklch(94% 0.035 80);
+  --color-danger: oklch(45% 0.155 26);
+  --color-danger-soft: oklch(94% 0.032 26);
+
+  /* Depth */
+  --shadow-whisper: 0 1px 2px oklch(20% 0.012 142 / 0.06);
+
+  /* Typography */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Type scale (Major Third 1.25) */
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5625rem;
+  --text-xl: 1.9531rem;
+  --text-2xl: 2.4414rem;
+  --text-3xl: 3.0518rem;
+  --text-display-s: clamp(2.1rem, 3.6vw + 0.9rem, 3.25rem);
+  --text-display: clamp(2.45rem, 4.4vw + 1rem, 4.1rem);
+
+  /* 4pt spacing scale */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Layout */
+  --page-gutter: clamp(1rem, 4vw, 3rem);
+  --page-max: 72rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --rule-hairline: 1px solid var(--color-rule);
+
+  /* Motion (Garden 1.2x calm scale) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 144ms;
+  --dur-short: 264ms;
+  --dur-long: 504ms;
+
+  /* Z-index scale */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}

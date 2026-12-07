@@ -1,0 +1,127 @@
+"use client";
+
+import { Footprints, Trash2 } from "lucide-react";
+import type {
+  RestDayAdvice,
+  SessionSummaryRecord,
+} from "@/modules/routine/domain/types";
+
+export interface ProgressHistorySectionProps {
+  history: SessionSummaryRecord[];
+  restDayAdvice: RestDayAdvice;
+  onClearHistory: () => void;
+}
+
+export function ProgressHistorySection({
+  history,
+  restDayAdvice,
+  onClearHistory,
+}: ProgressHistorySectionProps) {
+  return (
+    <section id="historial" className="stage-section page-shell">
+      <div className="stage-head">
+        <span className="stage-head__num">Registro local</span>
+        <h2 className="stage-head__title">Historial y días de descanso</h2>
+        <p className="stage-head__subtitle">
+          Se guarda únicamente en este navegador para seguir la constancia de
+          2 a 3 sesiones por semana.
+        </p>
+      </div>
+
+      <div className="mb-6 rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-4">
+        <div className="flex items-start gap-3">
+          <Footprints
+            size={20}
+            className="mt-0.5 shrink-0 text-[var(--color-accent)]"
+            aria-hidden="true"
+          />
+          <div>
+            <p className="font-semibold">Complemento para los días sin pesas</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--color-muted)]">
+              {restDayAdvice.activeRecoveryOptions.map((option) => (
+                <li key={option}>{option}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {history.length === 0 ? (
+        <div
+          className="rounded-[var(--radius-md)] border border-[var(--color-rule)] p-5"
+          data-testid="empty-history-state"
+        >
+          <p className="font-semibold">Aún no hay sesiones guardadas</p>
+          <p className="mt-1 text-sm text-[var(--color-muted)]">
+            Al terminar tu primera rutina y pulsar «Guardar sesión», aparecerán
+            aquí las fechas, series cumplidas y lecturas opcionales de glucosa.
+          </p>
+        </div>
+      ) : (
+        <div>
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <p className="text-sm font-semibold tabular-nums">
+              {history.length}{" "}
+              {history.length === 1 ? "sesión guardada" : "sesiones guardadas"}
+            </p>
+            <button
+              type="button"
+              className="btn-quiet"
+              onClick={onClearHistory}
+            >
+              <Trash2 size={16} aria-hidden="true" />
+              <span>Limpiar historial</span>
+            </button>
+          </div>
+
+          <ul
+            className="divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)]"
+            data-testid="session-history-list"
+          >
+            {history.slice(0, 10).map((session) => {
+              const setsDone = session.exercises.reduce(
+                (sum, item) => sum + item.completedSets,
+                0
+              );
+              return (
+                <li
+                  key={session.id}
+                  className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
+                >
+                  <div>
+                    <span className="font-semibold tabular-nums">
+                      {session.dateIso}
+                    </span>
+                    <span className="ml-2 text-[var(--color-muted)]">
+                      · {session.phaseLabel}
+                    </span>
+                    {session.notes && (
+                      <p className="text-xs text-[var(--color-muted)]">
+                        {session.notes}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3 tabular-nums text-[var(--color-muted)]">
+                    <span>{setsDone} series</span>
+                    {session.preGlucoseMgDl !== null && (
+                      <span>Pre: {session.preGlucoseMgDl} mg/dL</span>
+                    )}
+                    {session.postGlucoseMgDl !== null && (
+                      <span>Post: {session.postGlucoseMgDl} mg/dL</span>
+                    )}
+                    <span>
+                      Pies:{" "}
+                      {session.feetCheckedBefore && session.feetCheckedAfter
+                        ? "revisados"
+                        : "pendiente"}
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}

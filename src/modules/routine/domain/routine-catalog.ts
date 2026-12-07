@@ -29,7 +29,7 @@ export const MAIN_EXERCISES: readonly ExerciseDefinition[] = [
     variants: [
       {
         id: "bodyweight",
-        label: "Sin peso (inicial recomendado)",
+        label: "Sin peso (inicial)",
         postureBadge: "Silla contra la pared",
         whenToUse: "Semanas iniciales o cuando buscas máxima estabilidad.",
         steps: [
@@ -42,7 +42,7 @@ export const MAIN_EXERCISES: readonly ExerciseDefinition[] = [
       },
       {
         id: "goblet-progression",
-        label: "Con una mancuerna al pecho (progresión)",
+        label: "Con 1 mancuerna",
         postureBadge: "Silla contra la pared + 1 mancuerna",
         whenToUse: "Solo cuando ya domines 3 series de 12 sin peso ni molestias en rodillas.",
         steps: [
@@ -144,7 +144,7 @@ export const MAIN_EXERCISES: readonly ExerciseDefinition[] = [
     variants: [
       {
         id: "wall-pushup",
-        label: "Opción B: Flexiones en pared (más accesible)",
+        label: "Opción B: En pared",
         postureBadge: "De pie · sin ir al piso",
         whenToUse: "Recomendada si acostarse y levantarse del suelo resulta incómodo.",
         steps: [
@@ -157,7 +157,7 @@ export const MAIN_EXERCISES: readonly ExerciseDefinition[] = [
       },
       {
         id: "floor-press",
-        label: "Opción A: Press de pecho en el piso con mancuernas",
+        label: "Opción A: En piso",
         postureBadge: "Colchoneta · codos frenan en el suelo",
         whenToUse: "Solo si puedes acostarte y levantarte del piso con facilidad y sin mareos.",
         steps: [
@@ -225,7 +225,7 @@ export const MAIN_EXERCISES: readonly ExerciseDefinition[] = [
     variants: [
       {
         id: "standing-chair",
-        label: "De pie sujetado de la silla",
+        label: "De pie con silla",
         postureBadge: "Ambas manos en el respaldo",
         whenToUse: "Cuando el equilibrio es estable y puedes sujetarte con firmeza.",
         steps: [
@@ -238,7 +238,7 @@ export const MAIN_EXERCISES: readonly ExerciseDefinition[] = [
       },
       {
         id: "seated-dumbbells",
-        label: "Variante sentado con mancuernas en rodillas",
+        label: "Sentado con mancuernas",
         postureBadge: "Sentado · máximo equilibrio",
         whenToUse: "Ideal si cuesta mantener el equilibrio de pie o hay hormigueo marcado.",
         steps: [
