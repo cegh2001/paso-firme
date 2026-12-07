@@ -54,10 +54,10 @@ export function ShoulderPressDiagram({ phase }: DiagramProps) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <text x="252" y="72" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+          <text x="252" y="72" fill="var(--color-accent)" fontSize="13.5" fontWeight="700">
             Empuja sin
           </text>
-          <text x="252" y="88" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+          <text x="252" y="90" fill="var(--color-accent)" fontSize="13.5" fontWeight="700">
             trabar codos
           </text>
         </g>
@@ -73,10 +73,10 @@ export function ShoulderPressDiagram({ phase }: DiagramProps) {
             strokeLinejoin="round"
           />
           <rect x="152" y="72" width="20" height="8" rx="3" fill="var(--color-accent)" />
-          <text x="208" y="88" fill="var(--color-muted)" fontSize="12" fontWeight="600">
+          <text x="208" y="88" fill="var(--color-muted)" fontSize="13.5" fontWeight="700">
             Palmas frente
           </text>
-          <text x="208" y="104" fill="var(--color-muted)" fontSize="12" fontWeight="600">
+          <text x="208" y="106" fill="var(--color-muted)" fontSize="13.5" fontWeight="700">
             a frente
           </text>
         </g>

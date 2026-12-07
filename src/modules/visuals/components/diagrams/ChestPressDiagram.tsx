@@ -47,10 +47,10 @@ export function ChestPressDiagram({ phase, variantId }: DiagramProps) {
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <text x="280" y="128" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+            <text x="280" y="128" fill="var(--color-accent)" fontSize="13.5" fontWeight="700">
               Empuja al
             </text>
-            <text x="280" y="144" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+            <text x="280" y="146" fill="var(--color-accent)" fontSize="13.5" fontWeight="700">
               techo
             </text>
           </g>
@@ -65,10 +65,10 @@ export function ChestPressDiagram({ phase, variantId }: DiagramProps) {
               strokeLinejoin="round"
             />
             <rect x="132" y="142" width="20" height="8" rx="3" fill="var(--color-accent)" />
-            <text x="234" y="114" fill="var(--color-muted)" fontSize="12" fontWeight="600">
+            <text x="230" y="114" fill="var(--color-muted)" fontSize="13.5" fontWeight="700">
               El piso frena
             </text>
-            <text x="234" y="130" fill="var(--color-muted)" fontSize="12" fontWeight="600">
+            <text x="230" y="132" fill="var(--color-muted)" fontSize="13.5" fontWeight="700">
               los codos
             </text>
           </g>
@@ -89,7 +89,7 @@ export function ChestPressDiagram({ phase, variantId }: DiagramProps) {
       <title>Flexiones de pecho contra la pared</title>
       <line x1="28" y1="196" x2="332" y2="196" stroke="var(--color-rule)" strokeWidth="2" />
       <line x1="258" y1="28" x2="258" y2="196" stroke="var(--color-muted)" strokeWidth="5" />
-      <text x="266" y="44" fill="var(--color-muted)" fontSize="11">
+      <text x="266" y="44" fill="var(--color-muted)" fontSize="13" fontWeight="600">
         Pared
       </text>
 
@@ -121,7 +121,7 @@ export function ChestPressDiagram({ phase, variantId }: DiagramProps) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <text x="48" y="138" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+          <text x="48" y="140" fill="var(--color-accent)" fontSize="14" fontWeight="700">
             Empuja suave
           </text>
         </g>
@@ -154,7 +154,7 @@ export function ChestPressDiagram({ phase, variantId }: DiagramProps) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <text x="48" y="138" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+          <text x="44" y="140" fill="var(--color-accent)" fontSize="14" fontWeight="700">
             Acerca el pecho
           </text>
         </g>

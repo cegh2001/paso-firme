@@ -29,17 +29,17 @@
   --font-body: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-geist-mono), ui-monospace, monospace;
 
-  /* Type scale (Major Third 1.25) */
-  --text-xs: 0.78rem;
-  --text-sm: 0.875rem;
+  /* Type scale (Senior-first readable scale) */
+  --text-xs: 0.875rem;
+  --text-sm: 0.95rem;
   --text-base: 1rem;
-  --text-md: 1.25rem;
-  --text-lg: 1.5625rem;
-  --text-xl: 1.9531rem;
-  --text-2xl: 2.4414rem;
-  --text-3xl: 3.0518rem;
-  --text-display-s: clamp(2.1rem, 3.6vw + 0.9rem, 3.25rem);
-  --text-display: clamp(2.45rem, 4.4vw + 1rem, 4.1rem);
+  --text-md: 1.2rem;
+  --text-lg: 1.45rem;
+  --text-xl: 1.8rem;
+  --text-2xl: 2.2rem;
+  --text-3xl: 2.75rem;
+  --text-display-s: clamp(1.9rem, 3.2vw + 0.85rem, 2.9rem);
+  --text-display: clamp(2.15rem, 3.8vw + 0.95rem, 3.4rem);
 
   /* 4pt spacing scale */
   --space-3xs: 0.125rem;

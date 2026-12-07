@@ -12,6 +12,8 @@ export interface SessionHistoryWriter {
 export interface PreferencesStore {
   getLargeText(): boolean;
   setLargeText(enabled: boolean): void;
+  getVoiceEnabled(): boolean;
+  setVoiceEnabled(enabled: boolean): void;
 }
 
 export interface SessionRepository

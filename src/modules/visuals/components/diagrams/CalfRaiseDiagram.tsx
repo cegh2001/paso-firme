@@ -44,8 +44,11 @@ export function CalfRaiseDiagram({ phase, variantId }: DiagramProps) {
           rx="3"
           fill="var(--color-accent)"
         />
-        <text x="234" y="138" fill="var(--color-accent)" fontSize="12" fontWeight="600">
-          {isEffort ? "Talones arriba 1 seg" : "Mancuerna sobre rodilla"}
+        <text x="220" y="132" fill="var(--color-accent)" fontSize="13.5" fontWeight="700">
+          {isEffort ? "Talones arriba" : "Mancuerna en"}
+        </text>
+        <text x="220" y="150" fill="var(--color-accent)" fontSize="13.5" fontWeight="700">
+          {isEffort ? "1 segundo" : "las rodillas"}
         </text>
       </svg>
     );
@@ -101,8 +104,11 @@ export function CalfRaiseDiagram({ phase, variantId }: DiagramProps) {
       />
       <circle cx="128" cy="91" r="4.5" fill="var(--color-accent)" />
 
-      <text x="234" y="138" fill="var(--color-accent)" fontSize="12" fontWeight="600">
-        {isEffort ? "Sostén 1 seg arriba" : "Apoya todo el pie"}
+      <text x="222" y="132" fill="var(--color-accent)" fontSize="13.5" fontWeight="700">
+        {isEffort ? "Sostén 1 seg" : "Apoya todo"}
+      </text>
+      <text x="222" y="150" fill="var(--color-accent)" fontSize="13.5" fontWeight="700">
+        {isEffort ? "arriba" : "el pie"}
       </text>
     </svg>
   );

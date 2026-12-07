@@ -4,6 +4,7 @@ import type { SessionRepository } from "@/modules/session/ports/session-storage-
 
 const SESSIONS_STORAGE_KEY = "paso-firme:sessions:v1";
 const LARGE_TEXT_STORAGE_KEY = "paso-firme:large-text:v1";
+const VOICE_ENABLED_STORAGE_KEY = "paso-firme:voice-enabled:v1";
 
 const exerciseLogSchema = z.object({
   exerciseId: z.enum([
@@ -99,6 +100,26 @@ export class LocalStorageSessionRepository implements SessionRepository {
     if (!storage) return;
     try {
       storage.setItem(LARGE_TEXT_STORAGE_KEY, enabled ? "true" : "false");
+    } catch {
+      // Ignore storage access errors
+    }
+  }
+
+  getVoiceEnabled(): boolean {
+    const storage = this.getStorage();
+    if (!storage) return true;
+    try {
+      return storage.getItem(VOICE_ENABLED_STORAGE_KEY) !== "false";
+    } catch {
+      return true;
+    }
+  }
+
+  setVoiceEnabled(enabled: boolean): void {
+    const storage = this.getStorage();
+    if (!storage) return;
+    try {
+      storage.setItem(VOICE_ENABLED_STORAGE_KEY, enabled ? "true" : "false");
     } catch {
       // Ignore storage access errors
     }

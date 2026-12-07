@@ -14,6 +14,11 @@ describe("routine catalog", () => {
       0
     );
     expect(totalSeconds).toBe(300);
+
+    for (const movement of WARMUP_MOVEMENTS) {
+      expect(movement.shortCue.length).toBeGreaterThan(10);
+      expect(movement.shortCue.length).toBeLessThanOrEqual(90);
+    }
   });
 
   it("defines the 6 full-body exercises in exact progressive sequence", () => {
@@ -27,6 +32,12 @@ describe("routine catalog", () => {
     ]);
 
     for (const exercise of MAIN_EXERCISES) {
+      expect(exercise.shortTitle.length).toBeGreaterThan(3);
+      expect(exercise.shortTitle.length).toBeLessThanOrEqual(65);
+      expect(exercise.startCue.length).toBeGreaterThan(5);
+      expect(exercise.startCue.length).toBeLessThanOrEqual(65);
+      expect(exercise.effortCue.length).toBeGreaterThan(5);
+      expect(exercise.effortCue.length).toBeLessThanOrEqual(65);
       expect(exercise.breathing.inhale.length).toBeGreaterThan(5);
       expect(exercise.breathing.exhale.length).toBeGreaterThan(5);
       expect(exercise.variants.length).toBeGreaterThanOrEqual(1);
@@ -74,5 +85,11 @@ describe("routine catalog", () => {
       "cross-body-shoulder",
       "deep-breathing",
     ]);
+
+    for (const stretch of COOLDOWN_STRETCHES) {
+      expect(stretch.shortCue.length).toBeGreaterThan(10);
+      expect(stretch.shortCue.length).toBeLessThanOrEqual(90);
+      expect(stretch.durationSeconds).toBeGreaterThanOrEqual(20);
+    }
   });
 });

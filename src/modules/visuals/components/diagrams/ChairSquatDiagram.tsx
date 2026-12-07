@@ -15,7 +15,7 @@ export function ChairSquatDiagram({ phase, variantId }: DiagramProps) {
       {/* Floor and wall support */}
       <line x1="28" y1="196" x2="332" y2="196" stroke="var(--color-rule)" strokeWidth="2" />
       <line x1="78" y1="30" x2="78" y2="196" stroke="var(--color-rule)" strokeWidth="3" />
-      <text x="86" y="46" fill="var(--color-muted)" fontSize="11">
+      <text x="86" y="46" fill="var(--color-muted)" fontSize="13" fontWeight="600">
         Pared firme
       </text>
 
@@ -67,10 +67,10 @@ export function ChairSquatDiagram({ phase, variantId }: DiagramProps) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <text x="272" y="106" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+          <text x="272" y="106" fill="var(--color-accent)" fontSize="14" fontWeight="700">
             Sube con
           </text>
-          <text x="272" y="122" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+          <text x="272" y="124" fill="var(--color-accent)" fontSize="14" fontWeight="700">
             talones
           </text>
         </g>
@@ -112,10 +112,10 @@ export function ChairSquatDiagram({ phase, variantId }: DiagramProps) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <text x="272" y="114" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+          <text x="272" y="114" fill="var(--color-accent)" fontSize="14" fontWeight="700">
             Baja lento
           </text>
-          <text x="272" y="130" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+          <text x="272" y="132" fill="var(--color-accent)" fontSize="14" fontWeight="700">
             2–3 seg
           </text>
         </g>

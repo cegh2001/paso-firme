@@ -5,12 +5,12 @@
 
 html {
   overflow-x: clip;
-  font-size: 16px;
+  font-size: 18px;
   scroll-behavior: smooth;
 }
 
 html[data-text-scale="large"] {
-  font-size: 19px;
+  font-size: 21px;
 }
 
 body {
@@ -60,10 +60,15 @@ h1, h2, h3, h4 {
 .nav-edge__brand {
   font-family: var(--font-display);
   font-size: var(--text-md);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--color-ink);
   text-decoration: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  min-height: 48px;
+  cursor: pointer;
   white-space: nowrap;
 }
 
@@ -107,6 +112,12 @@ h1, h2, h3, h4 {
   background-color: var(--color-ink);
   color: var(--color-paper);
   border: 1px solid var(--color-ink);
+}
+
+.btn-primary--lg {
+  min-height: 58px;
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--text-base);
 }
 
 .btn-primary:hover {
@@ -504,5 +515,110 @@ h1, h2, h3, h4 {
     animation-iteration-count: 1 !important;
     transition-duration: 150ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Senior-first guided coach layout & surfaces */
+.coach-shell {
+  width: 100%;
+  max-width: 58rem;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+  padding-block: var(--space-lg) var(--space-2xl);
+}
+
+.coach-card {
+  background-color: var(--color-paper-2);
+  border: var(--rule-hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+}
+
+.stage-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.stage-progress__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.stage-progress__label {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background-color: var(--color-paper-3);
+  overflow: hidden;
+}
+
+.progress-track__fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+.rest-focus-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--space-lg);
+  background-color: var(--color-paper-2);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+
+.rest-focus-card__clock {
+  font-family: var(--font-outlier);
+  font-size: clamp(2.75rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.details-drawer {
+  border-top: var(--rule-hairline);
+  padding-top: var(--space-md);
+}
+
+.details-drawer__body {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border: var(--rule-hairline);
+  background-color: var(--color-paper-2);
+}
+
+.visual-phase-enter {
+  animation: visualPhaseFade var(--dur-short) var(--ease-out);
+}
+
+@keyframes visualPhaseFade {
+  from {
+    opacity: 0.72;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

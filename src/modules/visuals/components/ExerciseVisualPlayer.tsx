@@ -26,14 +26,18 @@ const DIAGRAM_REGISTRY: Record<ExerciseId, ComponentType<DiagramProps>> = {
 export interface ExerciseVisualPlayerProps {
   exerciseId: ExerciseId;
   variantId: string;
+  startCue?: string;
+  effortCue?: string;
 }
 
 export function ExerciseVisualPlayer({
   exerciseId,
   variantId,
+  startCue,
+  effortCue,
 }: ExerciseVisualPlayerProps) {
   const [phase, setPhase] = useState<VisualPhase>("start");
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -86,7 +90,9 @@ export function ExerciseVisualPlayer({
       </div>
 
       <div className="visual-frame__canvas">
-        <DiagramComponent phase={phase} variantId={variantId} />
+        <div key={phase} className="visual-phase-enter">
+          <DiagramComponent phase={phase} variantId={variantId} />
+        </div>
       </div>
 
       <div className="visual-frame__controls" role="group" aria-label="Fase del movimiento">
@@ -118,10 +124,10 @@ export function ExerciseVisualPlayer({
         <div
           className={`breathing-guide__bar ${isEffort ? "is-exhale" : "is-inhale"}`}
         />
-        <p className="breathing-guide__text">
+        <p className="breathing-guide__text" data-testid="visual-phase-cue">
           {isEffort
-            ? "Exhala suave al empujar o subir — nunca aguantes el aire."
-            : "Inhala tranquilo al bajar de forma controlada."}
+            ? (effortCue ?? "Exhala suave al empujar o subir — nunca aguantes el aire.")
+            : (startCue ?? "Inhala tranquilo al bajar de forma controlada.")}
         </p>
       </div>
     </div>

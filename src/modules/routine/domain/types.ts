@@ -12,6 +12,7 @@ export interface WarmupMovement {
   id: string;
   title: string;
   posture: string;
+  shortCue: string;
   instructions: string;
   durationSeconds: number;
   repetitionHint: string;
@@ -21,8 +22,10 @@ export interface WarmupMovement {
 export interface CooldownStretch {
   id: string;
   title: string;
+  shortCue: string;
   instructions: string;
   durationLabel: string;
+  durationSeconds: number;
 }
 
 export interface BreathingCue {
@@ -44,7 +47,10 @@ export interface ExerciseDefinition {
   id: ExerciseId;
   order: number;
   title: string;
+  shortTitle: string;
   shortLabel: string;
+  startCue: string;
+  effortCue: string;
   targetZone: string;
   supportType: string;
   tempoNote: string;

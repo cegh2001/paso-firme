@@ -54,10 +54,10 @@ export function BicepsCurlDiagram({ phase }: DiagramProps) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <text x="252" y="114" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+          <text x="252" y="114" fill="var(--color-accent)" fontSize="14" fontWeight="700">
             Codo pegado
           </text>
-          <text x="252" y="130" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+          <text x="252" y="132" fill="var(--color-accent)" fontSize="14" fontWeight="700">
             al costado
           </text>
         </g>
@@ -81,10 +81,10 @@ export function BicepsCurlDiagram({ phase }: DiagramProps) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <text x="252" y="116" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+          <text x="252" y="116" fill="var(--color-accent)" fontSize="14" fontWeight="700">
             Baja en
           </text>
-          <text x="252" y="132" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+          <text x="252" y="134" fill="var(--color-accent)" fontSize="14" fontWeight="700">
             2–3 seg
           </text>
         </g>

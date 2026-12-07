@@ -1,204 +1,274 @@
 "use client";
 
-import { CheckCircle2, Circle, ClipboardCheck } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+  RotateCcw,
+  Volume2,
+} from "lucide-react";
 import { COOLDOWN_STRETCHES } from "@/modules/routine/domain/routine-catalog";
-import type { SessionSummaryRecord } from "@/modules/routine/domain/types";
+import type { CooldownStretch } from "@/modules/routine/domain/types";
+import { formatCountdown } from "@/modules/session/domain/timer-engine";
+import type { CoachChimeKind } from "@/modules/session/ports/audio-coach-port";
+import { SessionProgressHeader } from "@/modules/ui/components/SessionProgressHeader";
 
 export interface CooldownAndLogStageProps {
+  activeIndex: number;
   completedCooldownIds: string[];
-  feetCheckedAfter: boolean;
-  postGlucoseMgDl: number | null;
-  notes: string;
-  totalCompletedSets: number;
-  totalTargetSets: number;
-  lastSavedRecord: SessionSummaryRecord | null;
-  onToggleCooldown: (cooldownId: string) => void;
-  onToggleFeetAfter: () => void;
-  onChangePostGlucose: (mgDl: number | null) => void;
-  onChangeNotes: (notes: string) => void;
-  onSaveSession: () => void;
+  onSelectCooldown: (index: number) => void;
+  onCompleteCooldownStep: (cooldownId: string) => void;
+  onFinishCooldown: () => void;
+  onGoHome: () => void;
+  onAnnounce: (text: string) => void;
+  onPlayChime: (kind: CoachChimeKind) => void;
 }
 
-export function CooldownAndLogStage({
-  completedCooldownIds,
-  feetCheckedAfter,
-  postGlucoseMgDl,
-  notes,
-  totalCompletedSets,
-  totalTargetSets,
-  lastSavedRecord,
-  onToggleCooldown,
-  onToggleFeetAfter,
-  onChangePostGlucose,
-  onChangeNotes,
-  onSaveSession,
-}: CooldownAndLogStageProps) {
-  const handlePostGlucose = (raw: string) => {
-    const trimmed = raw.trim();
-    if (!trimmed) {
-      onChangePostGlucose(null);
+interface CooldownStepCardProps {
+  stretch: CooldownStretch;
+  isDone: boolean;
+  isLastStep: boolean;
+  canGoPrev: boolean;
+  onCompleteStep: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+  onFinishCooldown: () => void;
+  onAnnounce: (text: string) => void;
+  onPlayChime: (kind: CoachChimeKind) => void;
+}
+
+function CooldownStepCard({
+  stretch,
+  isDone,
+  isLastStep,
+  canGoPrev,
+  onCompleteStep,
+  onPrev,
+  onNext,
+  onFinishCooldown,
+  onAnnounce,
+  onPlayChime,
+}: CooldownStepCardProps) {
+  const [remainingSeconds, setRemainingSeconds] = useState(
+    stretch.durationSeconds
+  );
+  const [isRunning, setIsRunning] = useState(false);
+  const endAtMsRef = useRef<number>(0);
+  const callbacksRef = useRef({ onCompleteStep, onAnnounce, onPlayChime });
+
+  useEffect(() => {
+    callbacksRef.current = { onCompleteStep, onAnnounce, onPlayChime };
+  });
+
+  useEffect(() => {
+    if (!isRunning) return;
+
+    const interval = window.setInterval(() => {
+      const left = Math.max(
+        0,
+        Math.ceil((endAtMsRef.current - Date.now()) / 1000)
+      );
+      setRemainingSeconds(left);
+      if (left <= 0) {
+        window.clearInterval(interval);
+        setIsRunning(false);
+        callbacksRef.current.onCompleteStep();
+        callbacksRef.current.onPlayChime("complete");
+        callbacksRef.current.onAnnounce("Estiramiento completado.");
+      }
+    }, 250);
+
+    return () => window.clearInterval(interval);
+  }, [isRunning]);
+
+  const progressPercent = Math.round(
+    ((stretch.durationSeconds - remainingSeconds) /
+      Math.max(1, stretch.durationSeconds)) *
+      100
+  );
+
+  const handleToggleTimer = () => {
+    if (isRunning) {
+      setIsRunning(false);
       return;
     }
-    const parsed = Number(trimmed);
-    if (Number.isFinite(parsed)) {
-      onChangePostGlucose(parsed);
+    const baseSeconds =
+      remainingSeconds <= 0 ? stretch.durationSeconds : remainingSeconds;
+    if (remainingSeconds <= 0) {
+      setRemainingSeconds(stretch.durationSeconds);
     }
+    endAtMsRef.current = Date.now() + baseSeconds * 1000;
+    onAnnounce(`${stretch.title}. ${stretch.shortCue}`);
+    setIsRunning(true);
+  };
+
+  const handleReset = () => {
+    setIsRunning(false);
+    setRemainingSeconds(stretch.durationSeconds);
   };
 
   return (
-    <section id="etapa-calma" className="stage-section page-shell">
-      <div className="stage-head">
-        <span className="stage-head__num">3.0 · Vuelta a la calma (5 minutos)</span>
-        <h2 className="stage-head__title">Estira suave y registra tu avance</h2>
-        <p className="stage-head__subtitle">
-          Cierra la sesión sentado en la silla, revisa tus pies y guarda lo
-          logrado hoy en este dispositivo.
+    <div className="coach-card flex flex-col gap-5">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent)]">
+          Vuelta a la calma · {stretch.durationLabel}
+        </p>
+        <h2 className="mt-1 text-2xl">{stretch.title}</h2>
+        <p className="mt-2 text-base text-[var(--color-muted)]">
+          {stretch.shortCue}
         </p>
       </div>
 
-      <div className="check-grid">
-        {COOLDOWN_STRETCHES.map((stretch) => {
-          const isDone = completedCooldownIds.includes(stretch.id);
-          return (
-            <article
-              key={stretch.id}
-              className={`check-row ${isDone ? "is-checked" : ""}`}
-            >
-              <button
-                type="button"
-                className="check-row__toggle"
-                aria-pressed={isDone}
-                onClick={() => onToggleCooldown(stretch.id)}
-              >
-                {isDone ? (
-                  <CheckCircle2
-                    size={22}
-                    className="mt-0.5 shrink-0 text-[var(--color-accent)]"
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <Circle
-                    size={22}
-                    className="mt-0.5 shrink-0 text-[var(--color-muted)]"
-                    aria-hidden="true"
-                  />
-                )}
-                <span>
-                  {stretch.title} ({stretch.durationLabel})
-                </span>
-              </button>
-              <p className="text-sm text-[var(--color-muted)]">
-                {stretch.instructions}
-              </p>
-            </article>
-          );
-        })}
+      <div className="rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper)] p-5 text-center">
+        <p className="rest-focus-card__clock" data-testid="cooldown-clock">
+          {remainingSeconds === 0 ? "Listo" : formatCountdown(remainingSeconds)}
+        </p>
+        <div className="progress-track mt-3">
+          <div
+            className="progress-track__fill"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
+      </div>
 
-        <article className={`check-row ${feetCheckedAfter ? "is-checked" : ""}`}>
+      <div className="flex flex-wrap items-center gap-3">
+        {isDone || remainingSeconds === 0 ? (
           <button
             type="button"
-            className="check-row__toggle"
-            aria-pressed={feetCheckedAfter}
-            onClick={onToggleFeetAfter}
+            className="btn-primary btn-primary--lg flex-1"
+            onClick={isLastStep ? onFinishCooldown : onNext}
           >
-            {feetCheckedAfter ? (
-              <CheckCircle2
-                size={22}
-                className="mt-0.5 shrink-0 text-[var(--color-accent)]"
-                aria-hidden="true"
-              />
-            ) : (
-              <Circle
-                size={22}
-                className="mt-0.5 shrink-0 text-[var(--color-muted)]"
-                aria-hidden="true"
-              />
-            )}
-            <span>Revisé mis pies al terminar: sin roces ni heridas</span>
+            <CheckCircle2 size={20} aria-hidden="true" />
+            <span>
+              {isLastStep ? "Terminar y guardar" : "Siguiente estiramiento"}
+            </span>
           </button>
-          <p className="text-sm text-[var(--color-muted)]">
-            Comprueba medias y planta de los pies después de cada entrenamiento.
-          </p>
-        </article>
-      </div>
-
-      <div className="mt-6 grid gap-4 rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-4 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="post-glucose-input"
-            className="block text-sm font-semibold"
+        ) : (
+          <button
+            type="button"
+            className="btn-primary btn-primary--lg flex-1"
+            onClick={handleToggleTimer}
           >
-            Glucosa al terminar (mg/dL, opcional)
-          </label>
-          <input
-            id="post-glucose-input"
-            type="number"
-            inputMode="numeric"
-            min={20}
-            max={600}
-            placeholder="Ej. 112"
-            className="field-input tabular-nums mt-2 w-full"
-            value={postGlucoseMgDl === null ? "" : String(postGlucoseMgDl)}
-            onChange={(event) => handlePostGlucose(event.target.value)}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="session-notes" className="block text-sm font-semibold">
-            Notas del día (molestias o sensaciones)
-          </label>
-          <input
-            id="session-notes"
-            type="text"
-            placeholder="Ej. Cómodo con las flexiones en pared"
-            className="field-input mt-2 w-full"
-            value={notes}
-            onChange={(event) => onChangeNotes(event.target.value)}
-          />
-        </div>
-      </div>
-
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-[var(--color-muted)] tabular-nums">
-          Progreso actual:{" "}
-          <strong className="text-[var(--color-ink)]">
-            {totalCompletedSets} de {totalTargetSets}
-          </strong>{" "}
-          series totales registradas.
-        </p>
+            {isRunning ? (
+              <>
+                <Pause size={20} aria-hidden="true" />
+                <span>Pausar tiempo</span>
+              </>
+            ) : (
+              <>
+                <Play size={20} aria-hidden="true" />
+                <span>Iniciar tiempo</span>
+              </>
+            )}
+          </button>
+        )}
 
         <button
           type="button"
-          className="btn-primary"
-          onClick={onSaveSession}
+          className="btn-quiet"
+          aria-label={`Escuchar ${stretch.title}`}
+          onClick={() => onAnnounce(`${stretch.title}. ${stretch.shortCue}`)}
         >
-          <ClipboardCheck size={18} aria-hidden="true" />
-          <span>Guardar sesión</span>
+          <Volume2 size={18} aria-hidden="true" />
+          <span>Escuchar</span>
+        </button>
+
+        <button
+          type="button"
+          className="btn-quiet"
+          aria-label={`Reiniciar ${stretch.title}`}
+          onClick={handleReset}
+        >
+          <RotateCcw size={18} aria-hidden="true" />
         </button>
       </div>
 
-      {lastSavedRecord && (
-        <div
-          className="status-banner status-banner--safe mt-6"
-          data-testid="session-saved-banner"
-          role="status"
-        >
-          <CheckCircle2
-            size={20}
-            className="mt-0.5 shrink-0 text-[var(--color-accent)]"
-            aria-hidden="true"
-          />
-          <div>
-            <p className="font-semibold">
-              Sesión registrada ({lastSavedRecord.dateIso})
-            </p>
-            <p className="mt-1 text-sm text-[var(--color-muted)]">
-              Buen trabajo. Mañana prioriza el descanso muscular o una caminata
-              suave de 15 a 20 minutos.
-            </p>
-          </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-rule)] pt-4">
+        <div className="flex gap-2">
+          <button
+            type="button"
+            className="btn-quiet"
+            disabled={!canGoPrev}
+            onClick={onPrev}
+          >
+            <ChevronLeft size={18} aria-hidden="true" />
+            <span>Anterior</span>
+          </button>
+
+          <button
+            type="button"
+            className="btn-quiet"
+            onClick={isLastStep ? onFinishCooldown : onNext}
+          >
+            <span>{isLastStep ? "Terminar y guardar" : "Saltar paso"}</span>
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
         </div>
-      )}
+
+        {!isLastStep && (
+          <button
+            type="button"
+            className="link-typographic border-0 bg-transparent p-0"
+            onClick={onFinishCooldown}
+          >
+            <span>Ir a guardar</span>
+            <ChevronRight size={16} aria-hidden="true" />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function CooldownAndLogStage({
+  activeIndex,
+  completedCooldownIds,
+  onSelectCooldown,
+  onCompleteCooldownStep,
+  onFinishCooldown,
+  onGoHome,
+  onAnnounce,
+  onPlayChime,
+}: CooldownAndLogStageProps) {
+  const safeIndex = Math.max(
+    0,
+    Math.min(COOLDOWN_STRETCHES.length - 1, activeIndex)
+  );
+  const stretch = COOLDOWN_STRETCHES[safeIndex];
+  const isDone = completedCooldownIds.includes(stretch.id);
+  const isLastStep = safeIndex === COOLDOWN_STRETCHES.length - 1;
+
+  return (
+    <section id="etapa-calma" className="coach-shell">
+      <SessionProgressHeader
+        label={`Estiramiento ${safeIndex + 1} de ${COOLDOWN_STRETCHES.length}`}
+        currentStep={safeIndex + 1}
+        totalSteps={COOLDOWN_STRETCHES.length}
+        onGoHome={onGoHome}
+      />
+
+      <CooldownStepCard
+        key={stretch.id}
+        stretch={stretch}
+        isDone={isDone}
+        isLastStep={isLastStep}
+        canGoPrev={safeIndex > 0}
+        onCompleteStep={() => onCompleteCooldownStep(stretch.id)}
+        onPrev={() => onSelectCooldown(safeIndex - 1)}
+        onNext={() => {
+          onCompleteCooldownStep(stretch.id);
+          onSelectCooldown(safeIndex + 1);
+        }}
+        onFinishCooldown={() => {
+          onCompleteCooldownStep(stretch.id);
+          onFinishCooldown();
+        }}
+        onAnnounce={onAnnounce}
+        onPlayChime={onPlayChime}
+      />
     </section>
   );
 }

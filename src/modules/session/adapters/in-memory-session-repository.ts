@@ -4,13 +4,16 @@ import type { SessionRepository } from "@/modules/session/ports/session-storage-
 export class InMemorySessionRepository implements SessionRepository {
   private sessions: SessionSummaryRecord[];
   private largeText: boolean;
+  private voiceEnabled: boolean;
 
   constructor(
     initialSessions: SessionSummaryRecord[] = [],
-    initialLargeText = false
+    initialLargeText = false,
+    initialVoiceEnabled = true
   ) {
     this.sessions = [...initialSessions];
     this.largeText = initialLargeText;
+    this.voiceEnabled = initialVoiceEnabled;
   }
 
   listSessions(): SessionSummaryRecord[] {
@@ -31,5 +34,13 @@ export class InMemorySessionRepository implements SessionRepository {
 
   setLargeText(enabled: boolean): void {
     this.largeText = enabled;
+  }
+
+  getVoiceEnabled(): boolean {
+    return this.voiceEnabled;
+  }
+
+  setVoiceEnabled(enabled: boolean): void {
+    this.voiceEnabled = enabled;
   }
 }

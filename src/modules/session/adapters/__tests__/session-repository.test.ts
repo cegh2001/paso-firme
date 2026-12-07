@@ -39,9 +39,10 @@ function runRepositoryContractTests(
       repo = makeRepo();
     });
 
-    it("starts empty with largeText disabled", () => {
+    it("starts empty with largeText disabled and voiceEnabled enabled", () => {
       expect(repo.listSessions()).toEqual([]);
       expect(repo.getLargeText()).toBe(false);
+      expect(repo.getVoiceEnabled()).toBe(true);
     });
 
     it("persists saved sessions in newest-first order and clears cleanly", () => {
@@ -63,6 +64,14 @@ function runRepositoryContractTests(
 
       repo.setLargeText(false);
       expect(repo.getLargeText()).toBe(false);
+    });
+
+    it("persists voiceEnabled audio coach preference", () => {
+      repo.setVoiceEnabled(false);
+      expect(repo.getVoiceEnabled()).toBe(false);
+
+      repo.setVoiceEnabled(true);
+      expect(repo.getVoiceEnabled()).toBe(true);
     });
   });
 }

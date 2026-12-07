@@ -63,10 +63,10 @@ export function OneArmRowDiagram({ phase }: DiagramProps) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <text x="282" y="128" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+          <text x="282" y="128" fill="var(--color-accent)" fontSize="13.5" fontWeight="700">
             Codo a la
           </text>
-          <text x="282" y="144" fill="var(--color-accent)" fontSize="12" fontWeight="600">
+          <text x="282" y="146" fill="var(--color-accent)" fontSize="13.5" fontWeight="700">
             cadera
           </text>
         </g>
@@ -81,10 +81,10 @@ export function OneArmRowDiagram({ phase }: DiagramProps) {
             strokeLinecap="round"
           />
           <rect x="176" y="164" width="20" height="8" rx="3" fill="var(--color-accent)" />
-          <text x="252" y="144" fill="var(--color-muted)" fontSize="12" fontWeight="600">
+          <text x="242" y="144" fill="var(--color-muted)" fontSize="13.5" fontWeight="700">
             Espalda firme
           </text>
-          <text x="252" y="160" fill="var(--color-muted)" fontSize="12" fontWeight="600">
+          <text x="242" y="162" fill="var(--color-muted)" fontSize="13.5" fontWeight="700">
             y recta
           </text>
         </g>

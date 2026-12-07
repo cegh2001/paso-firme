@@ -1,6 +1,7 @@
 "use client";
 
-import { Footprints, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, Footprints, Trash2 } from "lucide-react";
 import type {
   RestDayAdvice,
   SessionSummaryRecord,
@@ -10,22 +11,29 @@ export interface ProgressHistorySectionProps {
   history: SessionSummaryRecord[];
   restDayAdvice: RestDayAdvice;
   onClearHistory: () => void;
+  onGoHome: () => void;
 }
 
 export function ProgressHistorySection({
   history,
   restDayAdvice,
   onClearHistory,
+  onGoHome,
 }: ProgressHistorySectionProps) {
+  const [confirmingClear, setConfirmingClear] = useState(false);
+
   return (
-    <section id="historial" className="stage-section page-shell">
-      <div className="stage-head">
-        <span className="stage-head__num">Registro local</span>
-        <h2 className="stage-head__title">Historial y días de descanso</h2>
-        <p className="stage-head__subtitle">
-          Se guarda únicamente en este navegador para seguir la constancia de
-          2 a 3 sesiones por semana.
-        </p>
+    <section id="historial" className="coach-shell">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span className="stage-head__num">Registro local</span>
+          <h2 className="text-2xl">Historial y días de descanso</h2>
+        </div>
+
+        <button type="button" className="btn-quiet" onClick={onGoHome}>
+          <ArrowLeft size={18} aria-hidden="true" />
+          <span>Volver al inicio</span>
+        </button>
       </div>
 
       <div className="mb-6 rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-4">
@@ -48,30 +56,56 @@ export function ProgressHistorySection({
 
       {history.length === 0 ? (
         <div
-          className="rounded-[var(--radius-md)] border border-[var(--color-rule)] p-5"
+          className="rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-5"
           data-testid="empty-history-state"
         >
           <p className="font-semibold">Aún no hay sesiones guardadas</p>
           <p className="mt-1 text-sm text-[var(--color-muted)]">
             Al terminar tu primera rutina y pulsar «Guardar sesión», aparecerán
-            aquí las fechas, series cumplidas y lecturas opcionales de glucosa.
+            aquí las fechas y series cumplidas.
           </p>
         </div>
       ) : (
-        <div>
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <p className="text-sm font-semibold tabular-nums">
+        <div className="coach-card">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-base font-semibold tabular-nums">
               {history.length}{" "}
               {history.length === 1 ? "sesión guardada" : "sesiones guardadas"}
             </p>
-            <button
-              type="button"
-              className="btn-quiet"
-              onClick={onClearHistory}
-            >
-              <Trash2 size={16} aria-hidden="true" />
-              <span>Limpiar historial</span>
-            </button>
+
+            {confirmingClear ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm font-semibold text-[var(--color-danger)]">
+                  ¿Seguro que quieres borrar el historial?
+                </span>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  onClick={() => {
+                    onClearHistory();
+                    setConfirmingClear(false);
+                  }}
+                >
+                  <span>Sí, borrar historial</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn-quiet"
+                  onClick={() => setConfirmingClear(false)}
+                >
+                  <span>Cancelar</span>
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                className="btn-quiet"
+                onClick={() => setConfirmingClear(true)}
+              >
+                <Trash2 size={18} aria-hidden="true" />
+                <span>Limpiar historial</span>
+              </button>
+            )}
           </div>
 
           <ul
@@ -96,7 +130,7 @@ export function ProgressHistorySection({
                       · {session.phaseLabel}
                     </span>
                     {session.notes && (
-                      <p className="text-xs text-[var(--color-muted)]">
+                      <p className="text-sm text-[var(--color-muted)]">
                         {session.notes}
                       </p>
                     )}
@@ -104,7 +138,7 @@ export function ProgressHistorySection({
                   <div className="flex flex-wrap items-center gap-3 tabular-nums text-[var(--color-muted)]">
                     <span>{setsDone} series</span>
                     {session.postGlucoseMgDl !== null && (
-                      <span>Glucosa final: {session.postGlucoseMgDl} mg/dL</span>
+                      <span>Glucosa: {session.postGlucoseMgDl} mg/dL</span>
                     )}
                     <span>
                       Pies:{" "}
