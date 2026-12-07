@@ -18,10 +18,7 @@ export interface RestTimerState {
 
 export interface GuidedSessionState {
   prescription: RoutinePrescription;
-  checkedSafetyIds: string[];
-  preGlucoseMgDl: number | null;
   postGlucoseMgDl: number | null;
-  feetCheckedBefore: boolean;
   feetCheckedAfter: boolean;
   completedWarmupIds: string[];
   completedCooldownIds: string[];
@@ -32,8 +29,6 @@ export interface GuidedSessionState {
 }
 
 export type SessionAction =
-  | { type: "TOGGLE_SAFETY_CHECK"; checkId: string }
-  | { type: "SET_PRE_GLUCOSE"; mgDl: number | null }
   | { type: "SET_POST_GLUCOSE"; mgDl: number | null }
   | { type: "TOGGLE_FEET_CHECKED_AFTER" }
   | { type: "TOGGLE_WARMUP"; warmupId: string }
@@ -94,10 +89,7 @@ export function createInitialSessionState(
 
   return {
     prescription,
-    checkedSafetyIds: [],
-    preGlucoseMgDl: null,
     postGlucoseMgDl: null,
-    feetCheckedBefore: false,
     feetCheckedAfter: false,
     completedWarmupIds: [],
     completedCooldownIds: [],
@@ -119,16 +111,6 @@ export function sessionReducer(
   action: SessionAction
 ): GuidedSessionState {
   switch (action.type) {
-    case "TOGGLE_SAFETY_CHECK": {
-      const nextChecked = toggleStringItem(state.checkedSafetyIds, action.checkId);
-      return {
-        ...state,
-        checkedSafetyIds: nextChecked,
-        feetCheckedBefore: nextChecked.includes("footwear-and-feet"),
-      };
-    }
-    case "SET_PRE_GLUCOSE":
-      return { ...state, preGlucoseMgDl: action.mgDl };
     case "SET_POST_GLUCOSE":
       return { ...state, postGlucoseMgDl: action.mgDl };
     case "TOGGLE_FEET_CHECKED_AFTER":
@@ -272,9 +254,7 @@ export function buildSessionSummaryRecord(
     dateIso: clock.todayIso(),
     completedAtIso: new Date(nowMs).toISOString(),
     phaseLabel: state.prescription.phaseLabel,
-    preGlucoseMgDl: state.preGlucoseMgDl,
     postGlucoseMgDl: state.postGlucoseMgDl,
-    feetCheckedBefore: state.feetCheckedBefore,
     feetCheckedAfter: state.feetCheckedAfter,
     completedWarmupIds: [...state.completedWarmupIds],
     exercises: MAIN_EXERCISES.map((ex) => state.exerciseLogs[ex.id]),

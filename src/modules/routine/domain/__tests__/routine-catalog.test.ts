@@ -2,33 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   COOLDOWN_STRETCHES,
   MAIN_EXERCISES,
-  SAFETY_PRECAUTIONS,
   WARMUP_MOVEMENTS,
   getExerciseById,
 } from "@/modules/routine/domain/routine-catalog";
 
 describe("routine catalog", () => {
-  it("contains all 6 diabetes and neuropathy safety precautions with mandatory daily checks", () => {
-    expect(SAFETY_PRECAUTIONS.map((item) => item.id)).toEqual([
-      "medical-clearance",
-      "footwear-and-feet",
-      "seated-support",
-      "glucose-and-snack",
-      "fluid-breathing",
-      "secure-grip",
-    ]);
-
-    const mandatoryIds = SAFETY_PRECAUTIONS.filter(
-      (item) => item.mandatoryForStart
-    ).map((item) => item.id);
-
-    expect(mandatoryIds).toEqual([
-      "footwear-and-feet",
-      "seated-support",
-      "glucose-and-snack",
-    ]);
-  });
-
   it("defines 4 warm-up movements totaling 5 minutes (300 seconds)", () => {
     expect(WARMUP_MOVEMENTS).toHaveLength(4);
     const totalSeconds = WARMUP_MOVEMENTS.reduce(

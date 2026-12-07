@@ -1,65 +1,7 @@
 import type {
   CooldownStretch,
-  SafetyCheckItem,
   WarmupMovement,
 } from "@/modules/routine/domain/types";
-
-export const SAFETY_PRECAUTIONS: readonly SafetyCheckItem[] = [
-  {
-    id: "medical-clearance",
-    title: "Visto bueno médico confirmado",
-    summary:
-      "Confirmar con su médico que puede realizar ejercicios de fuerza, descartando hipertensión no controlada o retinopatía diabética.",
-    whyItMatters:
-      "Los esfuerzos bruscos están contraindicados si existe presión arterial sin control o retinopatía activa.",
-    mandatoryForStart: false,
-  },
-  {
-    id: "footwear-and-feet",
-    title: "Calzado deportivo, medias sin costuras y revisión de pies",
-    summary:
-      "Usar zapatos deportivos cómodos con buena amortiguación y revisar los pies antes y después de entrenar.",
-    whyItMatters:
-      "La neuropatía reduce la sensibilidad en los pies y puede ocultar roces o pequeñas heridas. Nunca entrenar descalzo.",
-    mandatoryForStart: true,
-  },
-  {
-    id: "seated-support",
-    title: "Silla firme contra la pared o apoyo estable preparado",
-    summary:
-      "Colocar una silla firme sin ruedas apoyada contra la pared o contar con una superficie fija para sujetarse.",
-    whyItMatters:
-      "La neuropatía suele afectar el equilibrio; entrenar sentado o con soporte reduce casi por completo el riesgo de caídas.",
-    mandatoryForStart: true,
-  },
-  {
-    id: "glucose-and-snack",
-    title: "Agua y carbohidrato rápido a la mano",
-    summary:
-      "Tener cerca una botella de agua y un jugo pequeño o caramelo por si aparece mareo o bajón de azúcar.",
-    whyItMatters:
-      "El músculo absorbe glucosa durante el esfuerzo. Medir la glucosa antes y después ayuda a conocer la respuesta del cuerpo.",
-    mandatoryForStart: true,
-  },
-  {
-    id: "fluid-breathing",
-    title: "Respiración fluida sin aguantar el aire",
-    summary:
-      "Exhalar suavemente al empujar o levantar la mancuerna, e inhalar al bajar de forma controlada.",
-    whyItMatters:
-      "Contener la respiración mientras se hace fuerza eleva bruscamente la presión arterial.",
-    mandatoryForStart: false,
-  },
-  {
-    id: "secure-grip",
-    title: "Mancuernas livianas y agarre seguro",
-    summary:
-      "Comenzar con 2 a 3 kg (o 5 lb), idealmente recubiertas de neopreno o goma para evitar que se resbalen.",
-    whyItMatters:
-      "Si hay hormigueo o menor sensibilidad en las manos, un peso ligero y antideslizante protege muñecas y pies.",
-    mandatoryForStart: false,
-  },
-];
 
 export const WARMUP_MOVEMENTS: readonly WarmupMovement[] = [
   {

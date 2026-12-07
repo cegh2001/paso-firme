@@ -9,7 +9,6 @@ import { ExerciseWorkbench } from "@/modules/ui/components/ExerciseWorkbench";
 import { LetterFooter } from "@/modules/ui/components/LetterFooter";
 import { ProgressHistorySection } from "@/modules/ui/components/ProgressHistorySection";
 import { RoutineHero } from "@/modules/ui/components/RoutineHero";
-import { SafetyStage } from "@/modules/ui/components/SafetyStage";
 import { TopNav } from "@/modules/ui/components/TopNav";
 import { WarmupStage } from "@/modules/ui/components/WarmupStage";
 
@@ -39,14 +38,6 @@ export function RoutineAppShell({ repository, clock }: RoutineAppShellProps) {
           prescription={session.state.prescription}
           restDayAdvice={session.restDayAdvice}
           completedSessionsCount={session.history.length}
-        />
-
-        <SafetyStage
-          checkedSafetyIds={session.state.checkedSafetyIds}
-          preGlucoseMgDl={session.state.preGlucoseMgDl}
-          readiness={session.readiness}
-          onToggleCheck={session.toggleSafetyCheck}
-          onChangePreGlucose={session.setPreGlucose}
         />
 
         <WarmupStage

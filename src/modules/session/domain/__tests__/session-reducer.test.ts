@@ -23,23 +23,17 @@ describe("session reducer", () => {
     expect(stateWeek3.prescription.sets).toBe(3);
   });
 
-  it("updates safety checklist, glucose readings and foot inspection flags", () => {
+  it("updates post-session glucose and foot inspection flags", () => {
     let state = createInitialSessionState(0);
     state = sessionReducer(state, {
-      type: "TOGGLE_SAFETY_CHECK",
-      checkId: "footwear-and-feet",
-    });
-    state = sessionReducer(state, {
-      type: "SET_PRE_GLUCOSE",
+      type: "SET_POST_GLUCOSE",
       mgDl: 124,
     });
     state = sessionReducer(state, {
       type: "TOGGLE_FEET_CHECKED_AFTER",
     });
 
-    expect(state.checkedSafetyIds).toEqual(["footwear-and-feet"]);
-    expect(state.preGlucoseMgDl).toBe(124);
-    expect(state.feetCheckedBefore).toBe(true);
+    expect(state.postGlucoseMgDl).toBe(124);
     expect(state.feetCheckedAfter).toBe(true);
   });
 
@@ -90,10 +84,6 @@ describe("session reducer", () => {
   it("builds a complete SessionSummaryRecord using ClockPort", () => {
     let state = createInitialSessionState(0);
     state = sessionReducer(state, {
-      type: "TOGGLE_SAFETY_CHECK",
-      checkId: "footwear-and-feet",
-    });
-    state = sessionReducer(state, {
       type: "TOGGLE_WARMUP",
       warmupId: "neck-shoulders",
     });
@@ -113,7 +103,6 @@ describe("session reducer", () => {
     const record = buildSessionSummaryRecord(state, fixedClock);
     expect(record.dateIso).toBe("2026-12-06");
     expect(record.phaseLabel).toBe("Semanas 1 y 2");
-    expect(record.feetCheckedBefore).toBe(true);
     expect(record.feetCheckedAfter).toBe(true);
     expect(record.postGlucoseMgDl).toBe(118);
     expect(record.completedWarmupIds).toEqual(["neck-shoulders"]);

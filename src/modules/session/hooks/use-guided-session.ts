@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useState } from "react";
 import { defaultProgressionPolicy } from "@/modules/routine/domain/progression-policy";
 import { MAIN_EXERCISES } from "@/modules/routine/domain/routine-catalog";
-import { evaluateSafetyReadiness } from "@/modules/routine/domain/safety-policy";
 import type {
   EffortRating,
   ExerciseId,
@@ -77,11 +76,6 @@ export function useGuidedSession(options: UseGuidedSessionOptions = {}) {
     );
   }, [nowMs, state.restTimer]);
 
-  const readiness = useMemo(
-    () => evaluateSafetyReadiness(state.checkedSafetyIds, state.preGlucoseMgDl),
-    [state.checkedSafetyIds, state.preGlucoseMgDl]
-  );
-
   const restDayAdvice = useMemo(
     () =>
       defaultProgressionPolicy.evaluateRestDayAdvice(
@@ -135,16 +129,11 @@ export function useGuidedSession(options: UseGuidedSessionOptions = {}) {
     history,
     largeText,
     toggleLargeText,
-    readiness,
     restDayAdvice,
     restSnapshot,
     lastSavedRecord,
     totalCompletedSets,
     totalTargetSets,
-    toggleSafetyCheck: (checkId: string) =>
-      dispatch({ type: "TOGGLE_SAFETY_CHECK", checkId }),
-    setPreGlucose: (mgDl: number | null) =>
-      dispatch({ type: "SET_PRE_GLUCOSE", mgDl }),
     setPostGlucose: (mgDl: number | null) =>
       dispatch({ type: "SET_POST_GLUCOSE", mgDl }),
     toggleFeetCheckedAfter: () => dispatch({ type: "TOGGLE_FEET_CHECKED_AFTER" }),

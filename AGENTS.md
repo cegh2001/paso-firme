@@ -7,7 +7,7 @@ Restricciones verificables para cualquier agente o colaborador que trabaje en es
 - **Stack:** Next.js 16 (App Router), React 19, TypeScript estricto, Tailwind v4.
 - **Arquitectura SOLID:**
   - `app/` contiene exclusivamente rutas y composición de página.
-  - `src/modules/routine/` encapsula el catálogo clínico, reglas de seguridad glucémica y políticas de progresión/descanso (dominio puro sin dependencias de React ni navegador).
+  - `src/modules/routine/` encapsula el catálogo clínico y políticas de progresión/descanso (dominio puro sin dependencias de React ni navegador).
   - `src/modules/session/` encapsula la máquina de estados de la sesión guiada, temporizadores y puertos/adaptadores de almacenamiento e reloj (`ClockPort`, `SessionRepository`).
   - `src/modules/visuals/` encapsula las ilustraciones biomecánicas SVG y el reproductor interactivo de fases.
   - `src/modules/ui/` encapsula los componentes de interfaz y accesibilidad.

@@ -49,7 +49,7 @@ export function WarmupStage({
   return (
     <section id="etapa-calentamiento" className="stage-section page-shell">
       <div className="stage-head">
-        <span className="stage-head__num">2.0 · Calentamiento (5 minutos)</span>
+        <span className="stage-head__num">1.0 · Calentamiento (5 minutos)</span>
         <h2 className="stage-head__title">Prepara articulaciones y circulación</h2>
         <p className="stage-head__subtitle">
           Sentado en una silla firme o de pie apoyado en el respaldo. Despierta
@@ -90,7 +90,7 @@ export function WarmupStage({
                   />
                 )}
                 <span>
-                  2.{index + 1} · {movement.title}
+                  1.{index + 1} · {movement.title}
                 </span>
               </button>
 

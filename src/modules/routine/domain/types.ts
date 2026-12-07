@@ -8,36 +8,6 @@ export type ExerciseId =
 
 export type EffortRating = "easy" | "moderate" | "hard";
 
-export type GlucoseStatus =
-  | "hypoglycemia"
-  | "caution_low"
-  | "safe"
-  | "caution_high"
-  | "invalid";
-
-export interface SafetyCheckItem {
-  id: string;
-  title: string;
-  summary: string;
-  whyItMatters: string;
-  mandatoryForStart: boolean;
-}
-
-export interface GlucoseAssessment {
-  status: GlucoseStatus;
-  canStart: boolean;
-  requiresCaution: boolean;
-  headline: string;
-  guidance: string;
-}
-
-export interface SafetyReadinessResult {
-  ready: boolean;
-  missingMandatoryIds: string[];
-  glucoseAssessment: GlucoseAssessment | null;
-  blockingReason: string | null;
-}
-
 export interface WarmupMovement {
   id: string;
   title: string;
@@ -136,9 +106,7 @@ export interface SessionSummaryRecord {
   dateIso: string;
   completedAtIso: string;
   phaseLabel: string;
-  preGlucoseMgDl: number | null;
   postGlucoseMgDl: number | null;
-  feetCheckedBefore: boolean;
   feetCheckedAfter: boolean;
   completedWarmupIds: string[];
   exercises: ExerciseLogEntry[];

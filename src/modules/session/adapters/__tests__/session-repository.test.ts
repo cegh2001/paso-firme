@@ -10,9 +10,7 @@ function createSampleRecord(id: string, dateIso: string): SessionSummaryRecord {
     dateIso,
     completedAtIso: `${dateIso}T10:30:00.000Z`,
     phaseLabel: "Semanas 1 y 2",
-    preGlucoseMgDl: 128,
     postGlucoseMgDl: 115,
-    feetCheckedBefore: true,
     feetCheckedAfter: true,
     completedWarmupIds: ["neck-shoulders", "ankles-circulation"],
     exercises: [

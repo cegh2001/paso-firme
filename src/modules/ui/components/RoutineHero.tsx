@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, CalendarCheck2, Clock, ShieldCheck } from "lucide-react";
+import { ArrowDown, CalendarCheck2, Clock, Play } from "lucide-react";
 import type {
   RestDayAdvice,
   RoutinePrescription,
@@ -32,10 +32,9 @@ export function RoutineHero({
       </p>
 
       <div className="hero-band__stages" aria-label="Etapas de la sesión">
-        <span>1.0 Seguridad</span>
-        <span>2.0 Calentamiento (5 min)</span>
-        <span>3.0 6 Ejercicios guiados</span>
-        <span>4.0 Vuelta a la calma</span>
+        <span>1.0 Calentamiento (5 min)</span>
+        <span>2.0 6 Ejercicios guiados</span>
+        <span>3.0 Vuelta a la calma</span>
       </div>
 
       <div className="mt-6 grid divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
@@ -97,8 +96,8 @@ export function RoutineHero({
       )}
 
       <div className="hero-band__actions">
-        <a href="#etapa-seguridad" className="btn-primary">
-          <ShieldCheck size={18} aria-hidden="true" />
+        <a href="#etapa-calentamiento" className="btn-primary">
+          <Play size={18} aria-hidden="true" />
           <span>Comenzar sesión</span>
         </a>
         <a href="#etapa-ejercicios" className="link-typographic">

@@ -103,17 +103,12 @@ export function ProgressHistorySection({
                   </div>
                   <div className="flex flex-wrap items-center gap-3 tabular-nums text-[var(--color-muted)]">
                     <span>{setsDone} series</span>
-                    {session.preGlucoseMgDl !== null && (
-                      <span>Pre: {session.preGlucoseMgDl} mg/dL</span>
-                    )}
                     {session.postGlucoseMgDl !== null && (
-                      <span>Post: {session.postGlucoseMgDl} mg/dL</span>
+                      <span>Glucosa final: {session.postGlucoseMgDl} mg/dL</span>
                     )}
                     <span>
                       Pies:{" "}
-                      {session.feetCheckedBefore && session.feetCheckedAfter
-                        ? "revisados"
-                        : "pendiente"}
+                      {session.feetCheckedAfter ? "revisados" : "pendiente"}
                     </span>
                   </div>
                 </li>

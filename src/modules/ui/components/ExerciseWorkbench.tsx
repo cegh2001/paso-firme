@@ -74,7 +74,7 @@ export function ExerciseWorkbench({
   return (
     <section id="etapa-ejercicios" className="stage-section page-shell">
       <div className="stage-head">
-        <span className="stage-head__num">3.0 · Bloque principal (6 ejercicios)</span>
+        <span className="stage-head__num">2.0 · Bloque principal (6 ejercicios)</span>
         <h2 className="stage-head__title">Técnica paso a paso con apoyo</h2>
         <p className="stage-head__subtitle">
           Meta actual: {prescription.sets} series de {prescription.minReps} a{" "}

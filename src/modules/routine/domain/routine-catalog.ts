@@ -1,11 +1,10 @@
 import {
   COOLDOWN_STRETCHES,
-  SAFETY_PRECAUTIONS,
   WARMUP_MOVEMENTS,
 } from "@/modules/routine/domain/safety-and-mobility-catalog";
 import type { ExerciseDefinition, ExerciseId } from "@/modules/routine/domain/types";
 
-export { COOLDOWN_STRETCHES, SAFETY_PRECAUTIONS, WARMUP_MOVEMENTS };
+export { COOLDOWN_STRETCHES, WARMUP_MOVEMENTS };
 
 export const MAIN_EXERCISES: readonly ExerciseDefinition[] = [
   {

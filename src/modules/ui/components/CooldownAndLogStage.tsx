@@ -48,7 +48,7 @@ export function CooldownAndLogStage({
   return (
     <section id="etapa-calma" className="stage-section page-shell">
       <div className="stage-head">
-        <span className="stage-head__num">4.0 · Vuelta a la calma (5 minutos)</span>
+        <span className="stage-head__num">3.0 · Vuelta a la calma (5 minutos)</span>
         <h2 className="stage-head__title">Estira suave y registra tu avance</h2>
         <p className="stage-head__subtitle">
           Cierra la sesión sentado en la silla, revisa tus pies y guarda lo
