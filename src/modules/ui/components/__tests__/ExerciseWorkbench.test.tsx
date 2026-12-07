@@ -79,6 +79,9 @@ describe("ExerciseWorkbench", () => {
     await user.click(
       screen.getByRole("button", { name: /registrar serie 1/i })
     );
+    expect(
+      screen.queryByRole("navigation", { name: /selector de ejercicios/i })
+    ).toBeNull();
     expect(screen.getByTestId("rest-timer-clock")).toHaveTextContent("01:15");
     expect(screen.getByTestId("completed-sets-status")).toHaveTextContent(
       "1 de 2 series completadas"

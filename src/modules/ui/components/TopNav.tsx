@@ -23,7 +23,7 @@ export function TopNav({
         Paso Firme
       </button>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="nav-edge__actions">
         <button
           type="button"
           className="btn-quiet"

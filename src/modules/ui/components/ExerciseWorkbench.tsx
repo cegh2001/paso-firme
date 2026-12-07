@@ -88,27 +88,29 @@ export function ExerciseWorkbench({
         onGoHome={onGoHome}
       />
 
-      <nav className="exercise-strip" aria-label="Selector de ejercicios">
-        {MAIN_EXERCISES.map((item, idx) => {
-          const itemDone =
-            exerciseLogs[item.id].completedSets >= prescription.sets;
-          const isActive = idx === activeExerciseIndex;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              className={`exercise-chip ${isActive ? "is-active" : ""} ${
-                itemDone ? "is-done" : ""
-              }`}
-              aria-current={isActive ? "step" : undefined}
-              onClick={() => onSelectExercise(idx)}
-            >
-              {itemDone && <Check size={16} aria-hidden="true" />}
-              <span>{item.shortLabel}</span>
-            </button>
-          );
-        })}
-      </nav>
+      {!isResting && (
+        <nav className="exercise-strip" aria-label="Selector de ejercicios">
+          {MAIN_EXERCISES.map((item, idx) => {
+            const itemDone =
+              exerciseLogs[item.id].completedSets >= prescription.sets;
+            const isActive = idx === activeExerciseIndex;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`exercise-chip ${isActive ? "is-active" : ""} ${
+                  itemDone ? "is-done" : ""
+                }`}
+                aria-current={isActive ? "step" : undefined}
+                onClick={() => onSelectExercise(idx)}
+              >
+                {itemDone && <Check size={16} aria-hidden="true" />}
+                <span>{item.shortLabel}</span>
+              </button>
+            );
+          })}
+        </nav>
+      )}
 
       {isResting ? (
         <RestTimerPanel

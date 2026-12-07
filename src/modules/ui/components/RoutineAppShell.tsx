@@ -33,7 +33,30 @@ export function RoutineAppShell({
       : "normal";
   }, [session.largeText]);
 
-  const { stage } = session.state;
+  const {
+    stage,
+    activeWarmupIndex,
+    activeExerciseIndex,
+    activeCooldownIndex,
+    restTimer,
+  } = session.state;
+  const isResting = Boolean(restTimer);
+
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.scrollY > 0 &&
+      typeof window.scrollTo === "function"
+    ) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, [
+    stage,
+    activeWarmupIndex,
+    activeExerciseIndex,
+    activeCooldownIndex,
+    isResting,
+  ]);
 
   return (
     <div>

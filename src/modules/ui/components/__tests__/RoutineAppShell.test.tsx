@@ -68,7 +68,7 @@ describe("RoutineAppShell guided flow", () => {
       screen.getByRole("button", { name: /ir a guardar/i })
     );
     await user.click(
-      screen.getByRole("button", { name: /revisé mis pies al terminar/i })
+      screen.getByRole("checkbox", { name: /revisé mis pies al terminar/i })
     );
     await user.click(
       screen.getByRole("button", { name: /guardar sesión/i })
@@ -82,6 +82,12 @@ describe("RoutineAppShell guided flow", () => {
     await user.click(screen.getByRole("button", { name: /ver historial/i }));
     expect(screen.getByTestId("session-history-list")).toHaveTextContent(
       "2026-12-06"
+    );
+    expect(screen.getByTestId("session-history-list")).toHaveTextContent(
+      "1 serie"
+    );
+    expect(screen.getByTestId("session-history-list")).not.toHaveTextContent(
+      "1 series"
     );
 
     await user.click(

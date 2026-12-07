@@ -136,7 +136,9 @@ export function ProgressHistorySection({
                     )}
                   </div>
                   <div className="flex flex-wrap items-center gap-3 tabular-nums text-[var(--color-muted)]">
-                    <span>{setsDone} series</span>
+                    <span>
+                      {setsDone === 1 ? "1 serie" : `${setsDone} series`}
+                    </span>
                     {session.postGlucoseMgDl !== null && (
                       <span>Glucosa: {session.postGlucoseMgDl} mg/dL</span>
                     )}

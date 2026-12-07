@@ -123,8 +123,9 @@ export function SessionSummaryStage({
           <article className={`check-row ${feetCheckedAfter ? "is-checked" : ""}`}>
             <button
               type="button"
+              role="checkbox"
               className="check-row__toggle"
-              aria-pressed={feetCheckedAfter}
+              aria-checked={feetCheckedAfter}
               onClick={onToggleFeetAfter}
             >
               {feetCheckedAfter ? (
@@ -147,11 +148,11 @@ export function SessionSummaryStage({
           <div className="details-drawer">
             <button
               type="button"
-              className="btn-quiet w-full justify-between"
+              className="btn-quiet btn-wrap w-full justify-between"
               aria-expanded={showExtras}
               onClick={() => setShowExtras((prev) => !prev)}
             >
-              <span>Agregar glucosa o nota (opcional)</span>
+              <span>Glucosa y notas (opcional)</span>
               {showExtras ? (
                 <ChevronUp size={18} aria-hidden="true" />
               ) : (
